@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Audit tech Yelema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Funnel+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--indigo:#301667;--violet:#8D68FA;--lav:#E0E1FF;--lav2:#F3F1FF;--corail:#E4765A;--gris:#6B6880;--ligne:#E6E3F3;--fond:#FAFAFE;
+--n1:#E4765A;--n2:#F0A43A;--n3:#8D68FA;--n4:#301667}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'Funnel Display',system-ui,sans-serif;color:var(--indigo);background:var(--fond);font-size:16px}
+h1,h2,h3,.titre{font-family:'Space Grotesk',system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--ligne)}
+.barre{display:flex;align-items:center;gap:16px;padding:12px 24px;max-width:1280px;margin:0 auto}
+.barre img{height:30px}
+.barre .nom{font-family:'Space Grotesk';font-weight:600;font-size:17px;flex:1}
+.barre .nom span{color:var(--gris);font-weight:500}
+.prog{height:4px;background:var(--lav2)}.prog i{display:block;height:100%;width:0;background:var(--violet);transition:width .3s}
+.global{display:flex;align-items:baseline;gap:8px}
+.global b{font-family:'Space Grotesk';font-size:28px}
+.global small{color:var(--gris);font-size:13px}
+.cadre{display:grid;grid-template-columns:260px 1fr;gap:28px;max-width:1280px;margin:0 auto;padding:24px}
+nav ol{list-style:none;margin:0;padding:0;position:sticky;top:96px}
+nav li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:15px}
+nav li:hover{background:var(--lav2)}
+nav li.actif{background:var(--lav);font-weight:600}
+nav li .lib{flex:1}
+nav li .sc{font-family:'Space Grotesk';font-size:13px;font-weight:600;min-width:42px;text-align:right;color:var(--gris)}
+nav li .mini{width:44px;height:6px;background:var(--lav2);border-radius:3px;overflow:hidden}
+nav li .mini i{display:block;height:100%;width:0;transition:width .3s}
+main{min-width:0}
+.carte{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:28px 32px}
+.carte h2{margin:0 0 4px;font-size:26px}
+.sous{color:var(--gris);margin:0 0 24px}
+.q{margin:0 0 26px}
+.q h3{font-size:17px;margin:0 0 10px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.opt{border:1.5px solid var(--ligne);border-radius:10px;padding:12px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:6px;min-height:84px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--violet)}
+.opt .n{font-family:'Space Grotesk';font-weight:700;font-size:12px;color:#fff;width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center}
+.opt.sel{background:var(--lav2);border-color:var(--indigo)}
+.opt span{font-size:14.5px;line-height:1.3}
+label.champ{display:block;margin:0 0 16px;font-weight:500}
+label.champ input,label.champ textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1.5px solid var(--ligne);border-radius:8px;font:inherit;color:inherit;background:#fff}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--violet)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.coches{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.coches label{border:1.5px solid var(--ligne);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:14.5px}
+.coches input{display:none}.coches label.sel{background:var(--lav2);border-color:var(--indigo)}
+.score-axe{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--lav2);border-radius:10px;margin:0 0 24px}
+.score-axe b{font-family:'Space Grotesk';font-size:30px}
+.score-axe .barre-n{flex:1;height:10px;background:#fff;border-radius:5px;overflow:hidden}
+.score-axe .barre-n i{display:block;height:100%;width:0;transition:width .3s}
+.pied{display:flex;justify-content:space-between;margin-top:8px;gap:12px}
+button.b{font:inherit;font-weight:600;border-radius:8px;padding:11px 20px;cursor:pointer;border:1.5px solid var(--indigo);background:#fff;color:var(--indigo)}
+button.b.p{background:var(--indigo);color:#fff}
+button.b.c{background:var(--corail);border-color:var(--corail);color:#fff}
+.synth{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
+.radar svg{width:100%;height:auto}
+.lignes .l{display:grid;grid-template-columns:140px 1fr 60px;gap:12px;align-items:center;margin:0 0 12px}
+.lignes .l .t{height:12px;background:var(--lav2);border-radius:6px;overflow:hidden}.lignes .l .t i{display:block;height:100%}
+.lignes .l b{font-family:'Space Grotesk';text-align:right}
+.grand{font-family:'Space Grotesk';font-size:56px;font-weight:700;line-height:1}
+.niv{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:6px;color:#fff;font-weight:600;font-size:14px}
+.echelle{display:flex;gap:6px;margin:18px 0 4px;font-size:12.5px;color:var(--gris)}
+.echelle div{flex:1}.echelle i{display:block;height:6px;border-radius:3px;margin-bottom:4px}
+.ok{color:#1F7A4D;font-weight:600;margin-left:10px}
+.imp{display:none}
+@media (max-width:900px){.cadre{grid-template-columns:minmax(0,1fr);padding:16px}nav{min-width:0}.radar{max-width:340px;margin:0 auto}.barre .nom{font-size:15px}.barre img{height:24px}.global b{font-size:22px}nav ol{position:static;display:flex;overflow-x:auto;gap:4px}nav li{white-space:nowrap}nav li .mini{display:none}
+.opts{grid-template-columns:1fr 1fr}.synth{grid-template-columns:1fr}.deux{grid-template-columns:1fr}.carte{padding:20px}.barre{padding:10px 16px}}
+@media print{header,nav,.pied,.nonimp{display:none!important}.cadre{display:block;padding:0}.carte{border:none;padding:0}.imp{display:block}body{background:#fff}
+.etape{display:none!important}#etape-synthese{display:block!important}@page{margin:14mm}}
+</style></head><body>
+<header><div class="barre"><img src="https://lh3.googleusercontent.com/d/1-VJUWoCYedmL63mBR7IaXAmkHKV_T_36" alt="Yelema"><div class="nom">Audit tech <span id="h-ent"></span></div>
+<div class="global"><small>Score global</small><b id="h-score">-</b><small>/100</small></div></div><div class="prog"><i id="prog"></i></div></header>
+<div class="cadre"><nav><ol id="nav"></ol></nav><main id="main"></main></div>
+<script src="https://tally.so/widgets/embed.js" async></script>
+<script>
+const C={"etapes": [{"id": "seance", "titre": "La séance", "type": "seance"}, {"id": "orga", "titre": "1. Les fonctions et l'organisation", "court": "Organisation", "type": "axe", "questions": [{"id": "orga-it", "titre": "Qui gère l'informatique ?", "options": ["Personne n'est désigné", "Un prestataire, appelé au besoin", "Une personne en interne, en plus de son poste", "Un responsable IT, avec ou sans prestataire"]}, {"id": "orga-terrain", "titre": "Comment l'information circule entre le bureau et le terrain ?", "options": ["À l'oral et sur papier", "Par WhatsApp et par téléphone", "Par des fichiers partagés", "Dans un outil commun, terrain compris"]}, {"id": "orga-roles", "titre": "Les rôles de chaque fonction sont-ils écrits ?", "options": ["Non", "En partie, surtout à l'oral", "Oui, pour certaines fonctions", "Oui, à jour pour toutes les fonctions"]}]}, {"id": "outils", "titre": "2. Les outils et les logiciels", "court": "Outils", "type": "axe", "questions": [{"id": "outils-gestion", "titre": "Gestion et comptabilité", "options": ["Papier ou Excel", "Un logiciel comptable seul", "Un logiciel de gestion qui couvre une partie des fonctions", "Un ERP qui couvre les principales fonctions"]}, {"id": "outils-maint", "titre": "Planning des visites et bons d'intervention", "options": ["Sur papier", "Dans Excel", "Un outil dédié, peu utilisé", "Un outil dédié, utilisé par tous, terrain compris"]}, {"id": "outils-crm", "titre": "Suivi des clients, des devis et des contrats d'entretien", "options": ["Papier ou mémoire des personnes", "Plusieurs fichiers Excel", "Un CRM ou un fichier partagé unique", "Un CRM relié à la facturation"]}, {"id": "outils-messagerie", "titre": "Messagerie et bureautique", "options": ["Adresses personnelles et WhatsApp", "Messagerie pro, sans espace partagé", "Microsoft 365 ou Google Workspace pour une partie des équipes", "Microsoft 365 ou Google Workspace pour tous, avec stockage partagé"]}]}, {"id": "infra", "titre": "3. L'infrastructure et les serveurs", "court": "Infrastructure", "type": "axe", "questions": [{"id": "infra-serveurs", "titre": "Serveurs", "options": ["Aucun serveur, les fichiers restent sur les postes", "Un serveur sur site, vieillissant", "Un serveur sur site, entretenu", "Cloud ou hybride, entretenu"]}, {"id": "infra-sauvegardes", "titre": "Sauvegardes", "options": ["Aucune", "Manuelles et irrégulières", "Automatiques, jamais testées", "Automatiques et testées"]}, {"id": "infra-reseau", "titre": "Connexion internet et électricité", "options": ["Coupures fréquentes, sans secours", "Coupures fréquentes, secours partiel", "Stable, avec secours", "Stable, deux opérateurs et onduleurs"]}, {"id": "infra-securite", "titre": "Sécurité des accès", "options": ["Comptes partagés, pas d'antivirus", "Mots de passe en partie partagés", "Comptes personnels et antivirus", "Comptes personnels, double authentification et règles écrites"]}]}, {"id": "donnees", "titre": "4. Les données", "court": "Données", "type": "axe", "questions": [{"id": "donnees-lieu", "titre": "Où vivent les données clés (clients, parc installé, contrats, interventions, stock, factures) ?", "options": ["Surtout sur papier", "Dans des fichiers Excel dispersés", "Dans un logiciel principal, avec des fichiers à côté", "Dans un logiciel de référence"]}, {"id": "donnees-qualite", "titre": "Qualité des données", "options": ["Doublons et manques fréquents", "Plusieurs versions qui se contredisent", "Plutôt fiables", "Fiables, avec une version de référence"]}, {"id": "donnees-export", "titre": "Peut-on exporter les données ?", "options": ["Non", "Oui, mais à la main et difficilement", "Oui, en Excel facilement", "Oui, par une API ou des connecteurs"]}, {"id": "donnees-artci", "titre": "Données personnelles et règles de l'ARTCI", "options": ["Aucune règle", "Des consignes orales", "Des règles écrites, en partie appliquées", "Des règles appliquées, déclaration ARTCI faite"]}]}, {"id": "difficultes", "titre": "5. Les difficultés du quotidien", "court": "Difficultés", "type": "difficultes"}, {"id": "ia", "titre": "6. La maturité face à l'IA", "court": "Maturité IA", "type": "axe", "questions": [{"id": "ia-usages", "titre": "Usages actuels de l'IA (ChatGPT ou autre)", "options": ["Aucun", "Quelques personnes, à titre personnel", "Un usage régulier dans certaines équipes", "Un usage encadré, dans les processus"]}, {"id": "ia-regles", "titre": "Règles sur l'usage de l'IA et la confidentialité", "options": ["Aucune", "En discussion", "Des consignes orales", "Des règles écrites"]}, {"id": "ia-equipes", "titre": "Envie des équipes de changer leurs habitudes", "options": ["Plutôt réticentes", "Partagées", "Plutôt ouvertes", "Demandeuses"]}, {"id": "ia-porteur", "titre": "Une personne pour porter le projet en interne", "options": ["Personne", "À identifier", "Identifiée, sans temps dédié", "Identifiée, avec du temps dédié"]}]}, {"id": "synthese", "titre": "Synthèse", "type": "synthese"}], "niveaux": ["Manuel", "Outillé mais dispersé", "Outillé et relié", "Prêt pour l'IA"], "tally": "laryQB", "delais": ["Devis", "Dépannages", "Rapports d'intervention", "Facturation et relances", "Réponses aux demandes"], "erreurs": ["Ressaisies", "Visites oubliées", "Factures non relancées", "Pièces en rupture", "Informations perdues entre bureau et terrain"], "fonctions": ["Ventes et devis", "Installation", "Maintenance et dépannage", "Achats et stock", "Comptabilité et finance", "Ressources humaines", "Service client"]};
+const COUL=["var(--n1)","var(--n2)","var(--n3)","var(--n4)"];
+const CLE="yelema-audit-v1";
+let E={rep:{},txt:{},coches:{},etape:0};
+try{const s=localStorage.getItem(CLE);if(s)E=Object.assign(E,JSON.parse(s))}catch(e){}
+function sauver(){try{localStorage.setItem(CLE,JSON.stringify(E))}catch(e){}}
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const axes=()=>C.etapes.filter(e=>e.type==="axe");
+function scoreAxe(a){const n=a.questions.map(q=>E.rep[q.id]).filter(Boolean);return n.length?Math.round((n.reduce((x,y)=>x+y,0)/n.length-1)/3*100):null}
+function scoreGlobal(){const s=axes().map(scoreAxe).filter(v=>v!==null);return s.length?Math.round(s.reduce((x,y)=>x+y,0)/s.length):null}
+const niveau=s=>C.niveaux[Math.min(3,Math.floor(s/25))];
+const couleur=s=>COUL[Math.min(3,Math.floor(s/25))];
+function nbQ(){let t=0,r=0;axes().forEach(a=>a.questions.forEach(q=>{t++;if(E.rep[q.id])r++}));return[r,t]}
+function majTete(){const g=scoreGlobal();document.getElementById("h-score").textContent=g===null?"-":g;
+document.getElementById("h-ent").textContent=E.txt.entreprise?"· "+E.txt.entreprise:"";
+const[r,t]=nbQ();document.getElementById("prog").style.width=(r/t*100)+"%";
+document.getElementById("nav").innerHTML=C.etapes.map((e,i)=>{let sc="",mini="";if(e.type==="axe"){const s=scoreAxe(e);sc=s===null?"":s;mini=`<span class="mini"><i style="width:${s||0}%;background:${s===null?"none":couleur(s)}"></i></span>`}
+return `<li class="${i===E.etape?"actif":""}" onclick="aller(${i})"><span class="lib">${esc(e.court||e.titre)}</span>${mini}<span class="sc">${sc}</span></li>`}).join("")}
+function champ(id,lib,type="text",ph=""){const v=esc(E.txt[id]);return type==="area"?`<label class="champ">${lib}<textarea data-t="${id}" placeholder="${esc(ph)}">${v}</textarea></label>`:`<label class="champ">${lib}<input type="${type}" data-t="${id}" value="${v}" placeholder="${esc(ph)}"></label>`}
+function coches(id,lib,opts){const s=E.coches[id]||[];return `<div class="champ" style="font-weight:500">${lib}</div><div class="coches">${opts.map(o=>`<label class="${s.includes(o)?"sel":""}" data-c="${id}" data-v="${esc(o)}">${esc(o)}</label>`).join("")}</div>`}
+function vue(){const e=C.etapes[E.etape];let h=`<div class="carte etape" id="etape-${e.id}">`;
+if(e.type==="seance"){h+=`<h2>La séance</h2><p class="sous">Chaque réponse notée va du niveau 1 (manuel) au niveau 4 (prêt pour l'IA). Le score de chaque axe se calcule à chaque clic.</p>
+<div class="deux">${champ("entreprise","Entreprise")}${champ("date","Date de l'audit","date")}${champ("ref_metier","Référent métier (nom et fonction)")}${champ("ref_it","Référent IT (nom et fonction)")}${champ("rempli_par","Rempli par")}${champ("effectif","Nombre de salariés","number")}${champ("terrain","Dont personnel terrain","number")}</div>${coches("fonctions","Fonctions présentes",C.fonctions)}`}
+else if(e.type==="axe"){const s=scoreAxe(e);h+=`<h2>${esc(e.titre)}</h2><p class="sous">${e.questions.length} questions, de 1 (manuel) à 4 (prêt pour l'IA).</p>
+<div class="score-axe"><b>${s===null?"-":s}</b><span>/100</span><div class="barre-n"><i style="width:${s||0}%;background:${s===null?"none":couleur(s)}"></i></div><span>${s===null?"":niveau(s)}</span></div>`;
+e.questions.forEach(q=>{h+=`<div class="q"><h3>${esc(q.titre)}</h3><div class="opts">${q.options.map((o,i)=>`<button class="opt ${E.rep[q.id]===i+1?"sel":""}" data-q="${q.id}" data-n="${i+1}"><span class="n" style="background:${COUL[i]}">${i+1}</span><span>${esc(o)}</span></button>`).join("")}</div></div>`});
+if(e.id==="outils")h+=champ("outils_liste","Logiciels utilisés et leur version","area","Sage, Odoo, Excel, logiciel métier...");
+h+=champ("constats_"+e.id,"Constats et citations","area","Ce que l'on a vu et entendu sur cet axe")}
+else if(e.type==="difficultes"){h+=`<h2>${esc(e.titre)}</h2><p class="sous">Axe non noté : on relève les irritants et le temps qu'ils coûtent.</p>
+${champ("diff_taches","Tâches qui prennent le plus de temps chaque semaine, et à qui","area")}${champ("heures","Heures perdues par semaine sur des tâches répétitives, toutes équipes","number")}
+${coches("delais","Délais qui pèsent sur les clients",C.delais)}${coches("erreurs","Erreurs qui reviennent",C.erreurs)}${champ("diff_direction","Ce que la direction n'arrive pas à suivre aujourd'hui","area")}`}
+else{h+=synthese()}
+h+=`<div class="pied"><button class="b" onclick="aller(${E.etape-1})" ${E.etape===0?"style='visibility:hidden'":""}>Précédent</button>${E.etape<C.etapes.length-1?`<button class="b p" onclick="aller(${E.etape+1})">Suivant</button>`:""}</div></div>`;
+document.getElementById("main").innerHTML=h;majTete()}
+function radar(){const A=axes(),n=A.length,R=120,cx=170,cy=160;const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+let s=`<svg viewBox="0 0 340 330" role="img" aria-label="Radar des scores par axe">`;
+[25,50,75,100].forEach(v=>{s+=`<polygon points="${A.map((_,i)=>pt(i,R*v/100).join(",")).join(" ")}" fill="none" stroke="#E6E3F3"/>`});
+A.forEach((a,i)=>{const[x,y]=pt(i,R);s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#E6E3F3"/>`;const[lx,ly]=pt(i,R+26);s+=`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="12.5" fill="#301667" font-family="Funnel Display">${esc(a.court)}</text>`});
+s+=`<polygon points="${A.map((a,i)=>pt(i,R*(scoreAxe(a)||0)/100).join(",")).join(" ")}" fill="rgba(141,104,250,.25)" stroke="#8D68FA" stroke-width="2"/>`;
+A.forEach((a,i)=>{const[x,y]=pt(i,R*(scoreAxe(a)||0)/100);s+=`<circle cx="${x}" cy="${y}" r="4" fill="#301667"/>`});return s+"</svg>"}
+function synthese(){const g=scoreGlobal();const[r,t]=nbQ();
+let h=`<div class="imp"><img src="${"https://lh3.googleusercontent.com/d/1-VJUWoCYedmL63mBR7IaXAmkHKV_T_36"}" style="height:28px"><p class="sous">${esc(E.txt.entreprise||"")} · audit du ${esc(E.txt.date||"")}</p></div><h2>Synthèse</h2><p class="sous">${r} questions notées sur ${t}.</p>
+<div class="synth"><div class="radar">${radar()}</div><div><div class="grand">${g===null?"-":g}<span style="font-size:22px">/100</span></div>${g===null?"":`<span class="niv" style="background:${couleur(g)}">${niveau(g)}</span>`}
+<div class="echelle">${C.niveaux.map((n,i)=>`<div><i style="background:${COUL[i]}"></i>${n}</div>`).join("")}</div><div class="lignes" style="margin-top:22px">`;
+axes().forEach(a=>{const s=scoreAxe(a);h+=`<div class="l"><span>${esc(a.court)}</span><div class="t"><i style="width:${s||0}%;background:${s===null?"none":couleur(s)}"></i></div><b>${s===null?"-":s}</b></div>`});
+h+=`</div>${E.txt.heures?`<p><b>${esc(E.txt.heures)} h</b> perdues chaque semaine sur des tâches répétitives.</p>`:""}</div></div>
+${champ("synth_taches","Les trois tâches où des Experts IA apporteraient le plus vite un gain","area")}${champ("synth_suite","Prochaines étapes convenues","area")}
+<div class="nonimp" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="b c" onclick="enregistrer()">Enregistrer l'audit</button><button class="b" onclick="window.print()">Exporter en PDF</button><button class="b" onclick="nouveau()">Nouvel audit</button><span id="etat" class="ok">${E.enregistre?"Enregistré le "+esc(E.enregistre):""}</span></div>`;return h}
+function aller(i){if(i<0||i>=C.etapes.length)return;E.etape=i;sauver();vue();window.scrollTo({top:0,behavior:"smooth"})}
+document.addEventListener("click",ev=>{const o=ev.target.closest(".opt");if(o){const q=o.dataset.q,n=+o.dataset.n;E.rep[q]=E.rep[q]===n?undefined:n;if(!E.rep[q])delete E.rep[q];sauver();vue();return}
+const c=ev.target.closest("label[data-c]");if(c){const id=c.dataset.c,v=c.dataset.v;const s=E.coches[id]||[];E.coches[id]=s.includes(v)?s.filter(x=>x!==v):s.concat(v);sauver();c.classList.toggle("sel")}});
+document.addEventListener("input",ev=>{const t=ev.target.dataset.t;if(t){E.txt[t]=ev.target.value;sauver();if(t==="entreprise"||t==="heures")majTete()}});
+function enregistrer(){const sc={};axes().forEach(a=>sc[a.id]=scoreAxe(a));const g=scoreGlobal();
+const cons={};Object.keys(E.txt).forEach(k=>{if(!["entreprise","date","ref_metier","ref_it","rempli_par","effectif","terrain","heures"].includes(k))cons[k]=E.txt[k]});
+const hf={entreprise:E.txt.entreprise||"",date:E.txt.date||"",referent_metier:E.txt.ref_metier||"",referent_it:E.txt.ref_it||"",rempli_par:E.txt.rempli_par||"",effectif:E.txt.effectif||"",terrain:E.txt.terrain||"",
+score_global:g??"",niveau:g===null?"":niveau(g),score_orga:sc.orga??"",score_outils:sc.outils??"",score_infra:sc.infra??"",score_donnees:sc.donnees??"",score_ia:sc.ia??"",heures_perdues:E.txt.heures||"",
+reponses:JSON.stringify({rep:E.rep,coches:E.coches}),constats:JSON.stringify(cons)};
+if(!window.Tally){alert("Connexion à Tally indisponible : vérifiez internet, les réponses restent gardées sur cet ordinateur.");return}
+Tally.openPopup(C.tally,{hiddenFields:hf,layout:"modal",width:420,autoClose:1500,onSubmit:()=>{E.enregistre=new Date().toLocaleString("fr-FR");sauver();const e=document.getElementById("etat");if(e)e.textContent="Enregistré le "+E.enregistre}})}
+function nouveau(){if(confirm("Effacer cet audit de l'écran et en commencer un nouveau ?")){E={rep:{},txt:{},coches:{},etape:0};sauver();vue()}}
+vue();
+</script></body></html>
