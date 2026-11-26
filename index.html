@@ -41,6 +41,8 @@ main{min-width:0}
 .opt .n{font-family:'Space Grotesk';font-weight:700;font-size:12px;color:#fff;width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center}
 .opt.sel{background:var(--lav2);border-color:var(--indigo)}
 .opt span{font-size:14.5px;line-height:1.3}
+.opts{grid-template-columns:repeat(5,1fr)}.opt.autre{min-height:84px}
+.autre-in{display:block;width:100%;margin-top:10px;padding:10px 12px;border:1.5px solid var(--ligne);border-radius:8px;font:inherit;color:inherit;background:#fff}
 label.champ{display:block;margin:0 0 16px;font-weight:500}
 label.champ input,label.champ textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1.5px solid var(--ligne);border-radius:8px;font:inherit;color:inherit;background:#fff}
 textarea{min-height:90px;resize:vertical}
@@ -69,7 +71,7 @@ button.b.c{background:var(--corail);border-color:var(--corail);color:#fff}
 .ok{color:#1F7A4D;font-weight:600;margin-left:10px}
 .imp{display:none}
 @media (max-width:900px){.cadre{grid-template-columns:minmax(0,1fr);padding:16px}nav{min-width:0}.radar{max-width:340px;margin:0 auto}.barre .nom{font-size:15px}.barre img{height:24px}.global b{font-size:22px}nav ol{position:static;display:flex;overflow-x:auto;gap:4px}nav li{white-space:nowrap}nav li .mini{display:none}
-.opts{grid-template-columns:1fr 1fr}.synth{grid-template-columns:1fr}.deux{grid-template-columns:1fr}.carte{padding:20px}.barre{padding:10px 16px}}
+.opts{grid-template-columns:1fr 1fr!important}.synth{grid-template-columns:1fr}.deux{grid-template-columns:1fr}.carte{padding:20px}.barre{padding:10px 16px}}
 @media print{header,nav,.pied,.nonimp{display:none!important}.cadre{display:block;padding:0}.carte{border:none;padding:0}.imp{display:block}body{background:#fff}
 .etape{display:none!important}#etape-synthese{display:block!important}@page{margin:14mm}}
 </style></head><body>
@@ -83,27 +85,30 @@ const COUL=["var(--n1)","var(--n2)","var(--n3)","var(--n4)"];
 const CLE="yelema-audit-v1";
 let E={rep:{},txt:{},coches:{},etape:0};
 try{const s=localStorage.getItem(CLE);if(s)E=Object.assign(E,JSON.parse(s))}catch(e){}
+Object.keys(E.rep).forEach(k=>{if(!Array.isArray(E.rep[k]))E.rep[k]=[E.rep[k]]});
+const moy=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const niv=q=>(E.rep[q]&&E.rep[q].length)?moy(E.rep[q]):null;
 function sauver(){try{localStorage.setItem(CLE,JSON.stringify(E))}catch(e){}}
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const axes=()=>C.etapes.filter(e=>e.type==="axe");
-function scoreAxe(a){const n=a.questions.map(q=>E.rep[q.id]).filter(Boolean);return n.length?Math.round((n.reduce((x,y)=>x+y,0)/n.length-1)/3*100):null}
+function scoreAxe(a){const n=a.questions.map(q=>niv(q.id)).filter(v=>v!==null);return n.length?Math.round((moy(n)-1)/3*100):null}
 function scoreGlobal(){const s=axes().map(scoreAxe).filter(v=>v!==null);return s.length?Math.round(s.reduce((x,y)=>x+y,0)/s.length):null}
 const niveau=s=>C.niveaux[Math.min(3,Math.floor(s/25))];
 const couleur=s=>COUL[Math.min(3,Math.floor(s/25))];
-function nbQ(){let t=0,r=0;axes().forEach(a=>a.questions.forEach(q=>{t++;if(E.rep[q.id])r++}));return[r,t]}
+function nbQ(){let t=0,r=0;axes().forEach(a=>a.questions.forEach(q=>{t++;if(niv(q.id)!==null||E.txt["autre_"+q.id])r++}));return[r,t]}
 function majTete(){const g=scoreGlobal();document.getElementById("h-score").textContent=g===null?"-":g;
 document.getElementById("h-ent").textContent=E.txt.entreprise?"· "+E.txt.entreprise:"";
 const[r,t]=nbQ();document.getElementById("prog").style.width=(r/t*100)+"%";
 document.getElementById("nav").innerHTML=C.etapes.map((e,i)=>{let sc="",mini="";if(e.type==="axe"){const s=scoreAxe(e);sc=s===null?"":s;mini=`<span class="mini"><i style="width:${s||0}%;background:${s===null?"none":couleur(s)}"></i></span>`}
 return `<li class="${i===E.etape?"actif":""}" onclick="aller(${i})"><span class="lib">${esc(e.court||e.titre)}</span>${mini}<span class="sc">${sc}</span></li>`}).join("")}
 function champ(id,lib,type="text",ph=""){const v=esc(E.txt[id]);return type==="area"?`<label class="champ">${lib}<textarea data-t="${id}" placeholder="${esc(ph)}">${v}</textarea></label>`:`<label class="champ">${lib}<input type="${type}" data-t="${id}" value="${v}" placeholder="${esc(ph)}"></label>`}
-function coches(id,lib,opts){const s=E.coches[id]||[];return `<div class="champ" style="font-weight:500">${lib}</div><div class="coches">${opts.map(o=>`<label class="${s.includes(o)?"sel":""}" data-c="${id}" data-v="${esc(o)}">${esc(o)}</label>`).join("")}</div>`}
+function coches(id,lib,opts){const s=E.coches[id]||[];return `<div class="champ" style="font-weight:500">${lib} <span style="color:var(--gris);font-weight:400">(plusieurs choix possibles)</span></div><div class="coches">${opts.map(o=>`<label class="${s.includes(o)?"sel":""}" data-c="${id}" data-v="${esc(o)}">${esc(o)}</label>`).join("")}</div><input class="autre-in" style="margin:-8px 0 18px" data-t="autre_${id}" value="${esc(E.txt["autre_"+id])}" placeholder="Autre : précisez">`}
 function vue(){const e=C.etapes[E.etape];let h=`<div class="carte etape" id="etape-${e.id}">`;
-if(e.type==="seance"){h+=`<h2>La séance</h2><p class="sous">Chaque réponse notée va du niveau 1 (manuel) au niveau 4 (prêt pour l'IA). Le score de chaque axe se calcule à chaque clic.</p>
+if(e.type==="seance"){h+=`<h2>La séance</h2><p class="sous">Chaque réponse notée va du niveau 1 (manuel) au niveau 4 (prêt pour l'IA). Le score de chaque axe se calcule à chaque clic. Tout est facultatif : on remplit ce qu'on apprend, dans l'ordre qu'on veut.</p>
 <div class="deux">${champ("entreprise","Entreprise")}${champ("date","Date de l'audit","date")}${champ("ref_metier","Référent métier (nom et fonction)")}${champ("ref_it","Référent IT (nom et fonction)")}${champ("rempli_par","Rempli par")}${champ("effectif","Nombre de salariés","number")}${champ("terrain","Dont personnel terrain","number")}</div>${coches("fonctions","Fonctions présentes",C.fonctions)}`}
-else if(e.type==="axe"){const s=scoreAxe(e);h+=`<h2>${esc(e.titre)}</h2><p class="sous">${e.questions.length} questions, de 1 (manuel) à 4 (prêt pour l'IA).</p>
+else if(e.type==="axe"){const s=scoreAxe(e);h+=`<h2>${esc(e.titre)}</h2><p class="sous">${e.questions.length} questions, de 1 (manuel) à 4 (prêt pour l'IA). Tout est facultatif, plusieurs choix possibles : le score prend la moyenne.</p>
 <div class="score-axe"><b>${s===null?"-":s}</b><span>/100</span><div class="barre-n"><i style="width:${s||0}%;background:${s===null?"none":couleur(s)}"></i></div><span>${s===null?"":niveau(s)}</span></div>`;
-e.questions.forEach(q=>{h+=`<div class="q"><h3>${esc(q.titre)}</h3><div class="opts">${q.options.map((o,i)=>`<button class="opt ${E.rep[q.id]===i+1?"sel":""}" data-q="${q.id}" data-n="${i+1}"><span class="n" style="background:${COUL[i]}">${i+1}</span><span>${esc(o)}</span></button>`).join("")}</div></div>`});
+e.questions.forEach(q=>{h+=`<div class="q"><h3>${esc(q.titre)}</h3><div class="opts">${q.options.map((o,i)=>`<button class="opt ${(E.rep[q.id]||[]).includes(i+1)?"sel":""}" data-q="${q.id}" data-n="${i+1}"><span class="n" style="background:${COUL[i]}">${i+1}</span><span>${esc(o)}</span></button>`).join("")}<button class="opt autre ${E.ouvert&&E.ouvert[q.id]||E.txt["autre_"+q.id]?"sel":""}" data-autre="${q.id}"><span class="n" style="background:#B9B4CC">+</span><span>Autre</span></button></div>${(E.ouvert&&E.ouvert[q.id])||E.txt["autre_"+q.id]?`<input class="autre-in" data-t="autre_${q.id}" value="${esc(E.txt["autre_"+q.id])}" placeholder="Précisez (non noté)">`:""}</div>`});
 if(e.id==="outils")h+=champ("outils_liste","Logiciels utilisés et leur version","area","Sage, Odoo, Excel, logiciel métier...");
 h+=champ("constats_"+e.id,"Constats et citations","area","Ce que l'on a vu et entendu sur cet axe")}
 else if(e.type==="difficultes"){h+=`<h2>${esc(e.titre)}</h2><p class="sous">Axe non noté : on relève les irritants et le temps qu'ils coûtent.</p>
@@ -127,14 +132,15 @@ h+=`</div>${E.txt.heures?`<p><b>${esc(E.txt.heures)} h</b> perdues chaque semain
 ${champ("synth_taches","Les trois tâches où des Experts IA apporteraient le plus vite un gain","area")}${champ("synth_suite","Prochaines étapes convenues","area")}
 <div class="nonimp" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="b c" onclick="enregistrer()">Enregistrer l'audit</button><button class="b" onclick="window.print()">Exporter en PDF</button><button class="b" onclick="nouveau()">Nouvel audit</button><span id="etat" class="ok">${E.enregistre?"Enregistré le "+esc(E.enregistre):""}</span></div>`;return h}
 function aller(i){if(i<0||i>=C.etapes.length)return;E.etape=i;sauver();vue();window.scrollTo({top:0,behavior:"smooth"})}
-document.addEventListener("click",ev=>{const o=ev.target.closest(".opt");if(o){const q=o.dataset.q,n=+o.dataset.n;E.rep[q]=E.rep[q]===n?undefined:n;if(!E.rep[q])delete E.rep[q];sauver();vue();return}
+document.addEventListener("click",ev=>{const o=ev.target.closest(".opt");if(o){if(o.dataset.autre){const q=o.dataset.autre;E.ouvert=E.ouvert||{};E.ouvert[q]=!E.ouvert[q];if(!E.ouvert[q])delete E.txt["autre_"+q];sauver();vue();const i=document.querySelector(`[data-t="autre_${q}"]`);if(i)i.focus();return}
+const q=o.dataset.q,n=+o.dataset.n;const a=E.rep[q]||[];E.rep[q]=a.includes(n)?a.filter(x=>x!==n):a.concat(n).sort();if(!E.rep[q].length)delete E.rep[q];sauver();vue();return}
 const c=ev.target.closest("label[data-c]");if(c){const id=c.dataset.c,v=c.dataset.v;const s=E.coches[id]||[];E.coches[id]=s.includes(v)?s.filter(x=>x!==v):s.concat(v);sauver();c.classList.toggle("sel")}});
 document.addEventListener("input",ev=>{const t=ev.target.dataset.t;if(t){E.txt[t]=ev.target.value;sauver();if(t==="entreprise"||t==="heures")majTete()}});
 function enregistrer(){const sc={};axes().forEach(a=>sc[a.id]=scoreAxe(a));const g=scoreGlobal();
-const cons={};Object.keys(E.txt).forEach(k=>{if(!["entreprise","date","ref_metier","ref_it","rempli_par","effectif","terrain","heures"].includes(k))cons[k]=E.txt[k]});
+const cons={};Object.keys(E.txt).forEach(k=>{if(!["entreprise","date","ref_metier","ref_it","rempli_par","effectif","terrain","heures"].includes(k))if(!k.startsWith("autre_"))cons[k]=E.txt[k]});
 const hf={entreprise:E.txt.entreprise||"",date:E.txt.date||"",referent_metier:E.txt.ref_metier||"",referent_it:E.txt.ref_it||"",rempli_par:E.txt.rempli_par||"",effectif:E.txt.effectif||"",terrain:E.txt.terrain||"",
 score_global:g??"",niveau:g===null?"":niveau(g),score_orga:sc.orga??"",score_outils:sc.outils??"",score_infra:sc.infra??"",score_donnees:sc.donnees??"",score_ia:sc.ia??"",heures_perdues:E.txt.heures||"",
-reponses:JSON.stringify({rep:E.rep,coches:E.coches}),constats:JSON.stringify(cons)};
+reponses:JSON.stringify({rep:E.rep,coches:E.coches,autres:Object.fromEntries(Object.entries(E.txt).filter(([k])=>k.startsWith("autre_")))}),constats:JSON.stringify(cons)};
 if(!window.Tally){alert("Connexion à Tally indisponible : vérifiez internet, les réponses restent gardées sur cet ordinateur.");return}
 Tally.openPopup(C.tally,{hiddenFields:hf,layout:"modal",width:420,autoClose:1500,onSubmit:()=>{E.enregistre=new Date().toLocaleString("fr-FR");sauver();const e=document.getElementById("etat");if(e)e.textContent="Enregistré le "+E.enregistre}})}
 function nouveau(){if(confirm("Effacer cet audit de l'écran et en commencer un nouveau ?")){E={rep:{},txt:{},coches:{},etape:0};sauver();vue()}}
